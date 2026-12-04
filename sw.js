@@ -1,5 +1,5 @@
 // Çevrimdışı çalışma: uygulama dosyalarını önbelleğe alır (araçta internet olmasa da açılır).
-const CACHE = 'aura-v10';
+const CACHE = 'aura-v11';
 const FILES = [
   './', './index.html', './css/app.css', './manifest.webmanifest',
   './js/app.js', './js/ble.js', './js/protocol.js', './js/viz.js', './js/automation.js', './js/discovery.js', './js/presets.js', './js/fx.js',

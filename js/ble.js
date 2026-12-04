@@ -12,6 +12,10 @@ export function describeError(e) {
   const parts = [e.name && e.name !== 'Error' ? e.name : '', e.message || '', e.code != null && e.code !== 0 ? `kod ${e.code}` : ''].filter(Boolean);
   return parts.join(' · ') || String(e);
 }
+// Tarayıcı cihaz listesini ancak bir dokunuşla açabiliyorsa (sayfa açılır açılmaz açmaya izin vermediyse)
+export function needsTap(e) {
+  return !!e && (e.name === 'SecurityError' || e.name === 'NotAllowedError' || /gesture|user activation/i.test(String(e.message || '')));
+}
 // Kullanıcı seçim penceresini kendisi kapattıysa
 export function isCancelError(e) {
   const msg = String((e && (e.message || e)) || '');
@@ -134,7 +138,8 @@ export class BleLink extends BaseLink {
       this.log('info', showAll ? 'Tüm Bluetooth cihazları aranıyor…' : 'Pocket Link aranıyor…');
       device = await navigator.bluetooth.requestDevice(BleLink.requestOptions(showAll));
     } catch (e) {
-      if (showAll || isCancelError(e)) throw e;
+      // İptal ya da "önce dokunman gerekiyor" hatasında tüm cihazlar listesine geçmenin anlamı yok
+      if (showAll || isCancelError(e) || needsTap(e)) throw e;
       this.log('err', `Filtreli arama olmadı (${describeError(e)}); tüm cihazlar gösteriliyor`);
       device = await navigator.bluetooth.requestDevice(BleLink.requestOptions(true));
     }

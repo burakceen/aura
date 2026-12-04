@@ -1,4 +1,4 @@
-import { BleLink, DemoLink, describeError, isCancelError } from './ble.js';
+import { BleLink, DemoLink, describeError, isCancelError, needsTap } from './ble.js';
 import {
   CMD, MODE_BY_ID, MODE_GROUPS, PARAMS, PARAM_COLORS, SHADOW_PALETTES, defaultParam, paramName, modeLook,
   hexToRgb, rgbToHex, buildRaw, isSafeFrame, FLOW_STRIPS, FLOW_PATTERNS, flowPattern,
@@ -180,6 +180,49 @@ async function connect(showAll = false) {
   }
 }
 
+// ------------------------------------------------------------------ açılışta kendiliğinden bağlanma
+// 1) Daha önce bağlanılan kutuyu liste açmadan bulmayı dener (tarayıcı izin veriyorsa hiç dokunmadan bağlanır).
+// 2) Olmazsa kutu listesini hemen açmayı dener (bazı tarayıcılar dokunuş beklemeden açar; kutuyu seçmek yeter).
+// 3) Tarayıcı önce bir dokunuş isterse: ekranda herhangi bir yere ilk dokunuşta liste açılır.
+const TAP_HINT = 'Işıklara bağlanmak için sağ üstteki “Bağlan”a dokun.';
+let tapConnect = null;
+function disarmTapConnect() {
+  if (tapConnect) { document.removeEventListener('click', tapConnect, true); tapConnect = null; }
+}
+function armTapConnect() {
+  if (tapConnect) return;
+  setBanner('Işıklara bağlanmak için ekranda herhangi bir yere dokun.');
+  tapConnect = (ev) => {
+    disarmTapConnect();
+    if (S.demo || !link || link.state !== 'disconnected') return;
+    if (ev.target?.closest?.('#connBtn, #connectBtn2')) return; // o düğme zaten bağlanıyor
+    autoChoose({ armOnTap: false });
+  };
+  document.addEventListener('click', tapConnect, true);
+}
+async function autoChoose({ armOnTap }) {
+  try {
+    const dev = await link.choose(false);
+    S.deviceId = dev.id; save();
+    setBanner(null);
+    toast(`${link.deviceName} bağlandı`);
+  } catch (e) {
+    if (needsTap(e) && armOnTap) { armTapConnect(); return; }
+    if (!isCancelError(e) && !needsTap(e)) addLog('err', 'Bağlantı hatası: ' + describeError(e));
+    else addLog('info', isCancelError(e) ? 'Kutu listesi kapatıldı' : 'Kutu listesi dokunmadan açılamıyor');
+    setBanner(TAP_HINT);
+  }
+}
+async function autoConnect() {
+  if (S.demo || !BleLink.supported || !link || link.state !== 'disconnected') return;
+  if (S.deviceId) {
+    const dev = await link.findKnown(S.deviceId);
+    if (dev) { link.attach(dev).catch(() => link.scheduleRetry()); return; }
+  }
+  // İlk seferde ekrana dokunmayı beklemeyiz; daha önce bağlanıldıysa ilk dokunuş bağlar.
+  await autoChoose({ armOnTap: !!S.deviceId });
+}
+
 // Arama listesi kutu seçilmeden kapatıldıysa: büyük ihtimalle kutu listede görünmedi
 function showNotFound() {
   const sh = el('div', 'sheet');
@@ -242,6 +285,7 @@ function showBtProblem(e, avail) {
 function onState(st) {
   renderConn();
   if (st === 'connected') {
+    disarmTapConnect();
     setBanner(S.demo ? 'demo' : null);
     pendingAuto = true;
     // Durum yanıtı gelmezse otomasyonu yine de uygula
@@ -1617,14 +1661,7 @@ function renderAll() {
   if (location.hash && $(`#tab-${location.hash.slice(1)}`)) showTab(location.hash.slice(1));
   setInterval(() => { if (!$('#tab-auto').hidden) renderTimeline(); renderAutoSummary(); }, 60000);
 
-  if (S.demo) { await link.choose(); return; }
-  if (BleLink.supported && S.deviceId) {
-    const dev = await link.findKnown(S.deviceId);
-    if (dev) {
-      link.attach(dev).catch(() => link.scheduleRetry());
-    } else {
-      setBanner('Işıklara bağlanmak için sağ üstteki “Bağlan”a dokun.');
-    }
-  }
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (S.demo) { await link.choose(); return; }
+  autoConnect();
 })();

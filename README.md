@@ -43,6 +43,7 @@ Kendi kopyanı yayınlamak istersen: GitHub'da yeni bir depo aç, "Add file → 
 2. **LAMP&FRGN** uygulamasını **tamamen kapat** (uygulama değiştiriciden kaydır). Işıklar aynı anda yalnızca tek uygulamaya bağlanır.
 3. Sağ üstteki **Bağlan**'a dokun ve listeden **Pocket Link**'i seç.
 4. Adresi Bluefy'da yer imlerine ekle.
+5. Sonraki açılışlarda uygulama kutuya kendiliğinden bağlanmayı dener: tarayıcı kutuyu hatırlıyorsa hiç dokunmadan bağlanır, hatırlamıyorsa kutu listesini kendisi açar ya da ekranda herhangi bir yere ilk dokunuşta açar. Listeden **Pocket Link**'i seçmen yeter.
 
 ## Otomasyon nasıl çalışır?
 
