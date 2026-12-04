@@ -10,6 +10,10 @@ Komutlar üreticinin Android uygulamasından (LAMP&FRGN 1.3.3, `com.szraise.carl
 - **Aura Efektleri (14, yeni):** kutunun efektlerinden Aura'nın kurduğu yeni efektler. Aura saniyede 10 kez efektin hızını, akış yönünü ve iki bölgenin parlaklığını ayrı ayrı ayarlar; böylece kutuda olmayan hareketler çıkar: hızlanıp ışık hızına çıkan yıldızlar (**Işık Hızı**), hızlanıp yön değiştiren **Girdap**, bir uçtan öbürüne gidip gelen **Sarkaç**, çapraz akan **DNA Sarmalı**, ortadan öne ve arkaya ayrılan **Dalgakıran**, **Ateş Çemberi**, kayan yıldızlı **Yıldızlı Gece**, seviye seviye hızlanan **Tetris Seviyeleri**, **Gelgit**, **Şömine** ve on dakikada sönen **Uykuya Dalış**. **P** işaretliler (**Canlı Nabız**, **Fırtına**, **Bozuk Neon**) yanıp söner: araç park halindeyken kullan.
   - Efekt sekmesinin üstünde ve Preset sekmesinin başında. Aura açıkken çalışır; durdurunca akış yönü ve parlaklık eski haline döner.
   - Güvenlik kuralları (testlerle denetlenir): Flaş efekti ve müzik modları kullanılmaz, saniyede en çok 3 parlama olur, akış yönü en sık 3 saniyede bir değişir (kutu bu ayarı hafızasına yazdığı için), efekt en sık saniyede bir değişir.
+- **Müziğe Göre (4, yeni):** telefonun mikrofonu arabadaki müziği dinler; ışık vuruşla atar, müzik coştukça akış hızlanır, sakinleşince yavaşlar, şarkının coşkulu bölümlerinde efekt, renk ve yön değişir. **Ritim Nabzı**, **Bas Dalgası** (bir bölge baslarla, öbürü melodiyle), **Parti** vuruşla yanıp söner (**P**: park halindeyken); **Yolda Müzik** yanıp sönmez, sürüşte kullanılabilir.
+  - Efekt sekmesinin en üstünde. İlk dokunuşta tarayıcı mikrofon izni ister. Ses kaydedilmez, hiçbir yere gönderilmez; yalnızca bas, orta ses ve ses düzeyi ölçülür. Sayfa arka plana geçince mikrofon kapanır.
+  - Aynı güvenlik kuralları geçerli (testlerle, rastgele ve çok hızlı müzikle de denetlenir): saniyede en çok 3 parlama (165 BPM üstü şarkılarda her iki vuruşta bir), akış yönü en sık 4 saniyede bir, efekt en sık 1,2 saniyede bir değişir.
+  - Demo modunda mikrofon yerine 120 BPM'lik sessiz bir örnek ritim kullanılır.
 - **Presetler (Aura'ya özel, 64 adet):**
   - **Aura efektleri** (14): yukarıdaki efektler, presetlerin en başında.
   - **Şov** (14): Kurdele Dansı, Yıldız Kayması, Büyük Açılış, Okyanus Turu, Ateş ve Buz, Dört Mevsim, Işık ve Gölge Gezisi, Neon Şehir Gecesi ve **Kafa Güzel** grubu (Psikedelik Kurdele, Kaleydoskop, Solucan Deliği, Asit Yağmuru, Hipnoz, Kozmik Tetris). Kutunun şeritte LED LED akan efektlerini Aura kendi kurgusuyla oynatır: her adımda efekt, renk, hız ve **akış yönü** (ileri, geri, ayna, ters ayna) değişir. Durdurunca akış yönü kutunun kendi ayarına geri döner.
@@ -82,7 +86,7 @@ Efekt numaraları: 0 Tek Renk, 1 Otomatik, 2 Nefes, 3 Flaş, 4 Neşeli Ritim, 5 
 
 ```bash
 node serve.js                          # http://localhost:5173
-node --test tests/                     # protokol, preset ve Aura efekti testleri
+node --test tests/                     # protokol, preset, Aura efekti ve müzik efekti testleri
 ```
 
-Dosyalar: `index.html`, `css/app.css`, `js/protocol.js` (paketler + efekt kataloğu), `js/fx.js` (Aura efektleri: her an için efekt, hız, yön ve parlaklık), `js/presets.js` (Aura presetleri + canlı animasyonlar), `js/ble.js` (bağlantı + demo kutusu), `js/automation.js` (güneş saatleri, kurallar), `js/viz.js` (önizleme), `js/discovery.js` (bilinmeyen kutular için keşif), `js/app.js` (arayüz).
+Dosyalar: `index.html`, `css/app.css`, `js/protocol.js` (paketler + efekt kataloğu), `js/fx.js` (Aura efektleri: her an için efekt, hız, yön ve parlaklık), `js/music.js` (müziğe göre efektler: mikrofon, vuruş ve tempo bulma), `js/presets.js` (Aura presetleri + canlı animasyonlar), `js/ble.js` (bağlantı + demo kutusu), `js/automation.js` (güneş saatleri, kurallar), `js/viz.js` (önizleme), `js/discovery.js` (bilinmeyen kutular için keşif), `js/app.js` (arayüz).

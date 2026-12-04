@@ -1,8 +1,8 @@
 // Çevrimdışı çalışma: uygulama dosyalarını önbelleğe alır (araçta internet olmasa da açılır).
-const CACHE = 'aura-v11';
+const CACHE = 'aura-v12';
 const FILES = [
   './', './index.html', './css/app.css', './manifest.webmanifest',
-  './js/app.js', './js/ble.js', './js/protocol.js', './js/viz.js', './js/automation.js', './js/discovery.js', './js/presets.js', './js/fx.js',
+  './js/app.js', './js/ble.js', './js/protocol.js', './js/viz.js', './js/automation.js', './js/discovery.js', './js/presets.js', './js/fx.js', './js/music.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
 ];
 

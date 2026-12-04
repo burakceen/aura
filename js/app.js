@@ -6,6 +6,7 @@ import {
 import { CarViz } from './viz.js';
 import { PRESET_GROUPS, PRESET_BY_ID, FEATURED, LIVE_ANIMS, liveColors, showLength } from './presets.js';
 import { AURA_FX, FX_ORDER, fxState } from './fx.js';
+import { MUSIC_FX, MUSIC_ORDER, MusicBrain, MusicInput, micError } from './music.js';
 import { explore, runProbes, PROBES } from './discovery.js';
 import { CITIES, DEFAULT_AUTOMATION, schedule, sunTimes, fmtTime, describeTrigger } from './automation.js';
 
@@ -698,9 +699,11 @@ function fxVizBri() { const [b1, b2] = fxLevels(); return { all: Math.max(b1, b2
 
 function tickFx() {
   if (!fx) return;
-  const t = (performance.now() - fx.t0) / 1000;
-  if (fx.def.len && t >= fx.def.len) { finishFx(); return; }
-  const st = fxState(fx.key, t);
+  const music = fx.music;
+  const t = music ? performance.now() / 1000 : (performance.now() - fx.t0) / 1000;
+  if (!music && fx.def.len && t >= fx.def.len) { finishFx(); return; }
+  const st = music ? music.brain.state(t) : fxState(fx.key, t);
+  if (music) renderMicMeter(st, music.input.level);
   fx.dir = st.dir; fx.k = st.k;
   S.mode.id = st.m; S.mode.param = st.p; S.mode.speed = st.s;
   if (link?.state === 'connected') {
@@ -717,7 +720,7 @@ function tickFx() {
     }
   }
   viz.set({ bri: fxVizBri() });
-  const shown = `${st.m}|${st.p}|${st.s}|${st.dir}`;
+  const shown = `${st.m}|${st.p}|${st.s}|${st.dir}` + (music ? `|${st.silent}|${Math.round((st.bpm || 0) / 3)}` : '');
   if (shown !== fx.shown) { fx.shown = shown; syncViz(); renderFxNow(); }
 }
 // Tek seferlik efekt bitti (ör. Uykuya Dalış): kutu son hâlinde kalır, son parlaklık yeni ayar olur
@@ -735,6 +738,7 @@ function finishFx() {
 function stopFx({ restore = true, keep = false } = {}) {
   if (fx) {
     clearInterval(fx.timer);
+    fx.music?.input.stop(); // mikrofonu bırak
     fx = null;
     // kullanıcının akış yönüne ve parlaklığına dön (efekt onları geçici olarak değiştiriyordu)
     if (restore && link?.state === 'connected') { setFlowDir(S.flowPattern); sendLight(); }
@@ -746,7 +750,8 @@ function stopFx({ restore = true, keep = false } = {}) {
 // Efektin o anki adımı: Efekt sekmesindeki ve Preset sekmesindeki "şu an" kartları
 function renderFxNow() {
   if (!fx) return;
-  const line = `${modeName()} · hız ${S.mode.speed} · ${(FLOW_PATTERNS[fx.dir] || FLOW_PATTERNS.fwd).name}`;
+  let line = `${modeName()} · hız ${S.mode.speed} · ${(FLOW_PATTERNS[fx.dir] || FLOW_PATTERNS.fwd).name}`;
+  if (fx.music) { const b = fx.music.brain; line = (b.silent ? 'Müzik bekleniyor · ' : b.bpm ? `${b.bpm} BPM · ` : 'Dinliyor · ') + line; }
   $('#fxNowDesc').textContent = line;
   if (!$('#tab-presets').hidden) $('#liveNowSub').textContent = `Aura efekti · ${line}`;
 }
@@ -754,6 +759,8 @@ function renderFxNow() {
 // sayfa yeniden görününce efekt kaldığı yerden sürsün.
 document.addEventListener('visibilitychange', () => {
   if (!fx) return;
+  // Müzik efekti: sayfa arka plana geçince mikrofon kapanır (iPhone zaten durdurur); yeniden başlatmak dokunuş ister
+  if (fx.music && document.hidden) { stopFx(); S.activePreset = null; save(); return; }
   if (document.hidden) {
     clearInterval(fx.timer); fx.timer = null; fx.pausedAt = performance.now();
     if (link?.state === 'connected') { sendLight(); fx.sent.light = null; }
@@ -968,7 +975,8 @@ function renderPresetRow() {
 }
 $('#allPresetsBtn').addEventListener('click', () => showTab('presets'));
 function stopRunning() {
-  const msg = fx ? 'Aura efekti durduruldu · kutu son efektte kaldı, parlaklık ve akış yönü geri alındı'
+  const msg = fx?.music ? 'Müzik efekti durduruldu · mikrofon kapandı, parlaklık ve akış yönü geri alındı'
+    : fx ? 'Aura efekti durduruldu · kutu son efektte kaldı, parlaklık ve akış yönü geri alındı'
     : show ? 'Şov durduruldu · kutu son efektte kaldı, akış yönü geri alındı'
       : 'Renk geçişi durduruldu · ışıklar son renkte kaldı';
   stopAll(); S.activePreset = null; save(); markPresets(); renderHome(); renderFlow(); renderFx();
@@ -980,7 +988,7 @@ $('#saveSceneBtn').addEventListener('click', async () => {
   const name = await ask('Şu anki ışığı preset olarak kaydet', { input: true, placeholder: 'ör. Akşam yolculuğu', okText: 'Kaydet' });
   if (!name) return;
   const a = { bri: S.bri.all };
-  if (fx) a.fx = fx.key;
+  if (fx && !fx.music) a.fx = fx.key;
   else if (show) { a.show = show.steps; a.loop = show.loop; }
   else if (live) a.live = live.key;
   else if (isColorMode()) { if (S.colorUniform) a.color = S.color.all; else a.colors = [S.color.z1, S.color.z2]; }
@@ -1156,7 +1164,66 @@ function renderAuraFx() {
       grid.appendChild(b);
     });
   }
-  $$('#auraFxGrid .fx').forEach((b) => b.classList.toggle('on', !!fx && fx.key === b.dataset.key));
+  $$('#auraFxGrid .fx').forEach((b) => b.classList.toggle('on', !!fx && !fx.music && fx.key === b.dataset.key));
+}
+
+// ------------------------------------------------------------------ MÜZİĞE GÖRE
+// Telefonun mikrofonu arabadaki müziği dinler (js/music.js); ışıklar Aura efekt motoruyla sürülür.
+function renderMusicFx() {
+  const grid = $('#musicFxGrid');
+  if (!grid.children.length) {
+    MUSIC_ORDER.forEach((key) => {
+      const def = MUSIC_FX[key];
+      const b = el('button', 'fx aura'); b.type = 'button'; b.dataset.key = key;
+      b.appendChild(fxPreview(def));
+      b.appendChild(el('span', '', esc(def.name)));
+      if (def.park) { const pk = el('span', 'park', 'P'); pk.title = 'Vuruşla yanıp sönen efekt: araç park halindeyken kullan'; b.appendChild(pk); }
+      b.addEventListener('click', () => startMusicFx(key));
+      grid.appendChild(b);
+    });
+  }
+  $$('#musicFxGrid .fx').forEach((b) => b.classList.toggle('on', !!fx?.music && fx.key === b.dataset.key));
+  $('#micRow').hidden = !fx?.music;
+}
+let musicStarting = false;
+// Dokunuşun içinden çağrılır: iPhone mikrofonu ve ses motorunu ancak dokunuşla açar
+async function startMusicFx(key) {
+  const def = MUSIC_FX[key];
+  if (!def || musicStarting) return;
+  if (fx?.music && fx.key === key) return;
+  if (S.demo ? !MusicInput.audioSupported : !MusicInput.supported) { toast('Bu tarayıcı mikrofonu açamıyor', 3500); return; }
+  const input = new MusicInput();
+  musicStarting = true;
+  const starting = input.start({ demo: S.demo }); // senkron kısmı dokunuş anında çalışır
+  if (!S.demo) toast('Mikrofon açılıyor…');
+  try { await starting; }
+  catch (e) {
+    input.stop();
+    const msg = micError(e);
+    addLog('err', 'Mikrofon: ' + msg);
+    toast(msg, 6000);
+    return;
+  } finally { musicStarting = false; }
+  cancelFade();
+  stopLive();
+  stopShow({ restore: false });
+  stopFx({ restore: false });
+  const brain = new MusicBrain(key);
+  const now = performance.now();
+  fx = { key, id: 'music-' + key, name: def.name, def, t0: now, guard: now + LIVE_GUARD_MS, sent: {}, shown: '', dir: 'fwd', k: [1, 1], timer: null, pausedAt: null, music: { brain, input } };
+  input.onFeatures = (f, t) => { if (brain.feed(f, t) && fx?.music?.brain === brain) tickFx(); }; // vuruşta beklemeden gönder
+  S.activePreset = null; S.power = 1;
+  tickFx();
+  fx.timer = setInterval(tickFx, FX_TICK_MS);
+  save(); renderLiveUi(); renderFx();
+  toast(`“${def.name}” başladı · ${S.demo ? 'demo: örnek ritim' : 'mikrofon müziği dinliyor'}${def.park ? ' · park halindeyken kullan' : ''}`, 3500);
+}
+function renderMicMeter(st, level) {
+  if ($('#tab-fx').hidden) return;
+  const bar = $('#micLevel');
+  bar.style.width = `${Math.round(Math.min(1, Math.sqrt(level * 12)) * 100)}%`;
+  bar.classList.toggle('beat', !!st.beat);
+  $('#micInfo').textContent = st.silent ? 'Müzik bekleniyor…' : `${st.bpm ? st.bpm + ' BPM · ' : ''}coşku %${Math.round(st.energy * 100)}`;
 }
 
 function renderFxLists() {
@@ -1211,6 +1278,7 @@ $('#fxSens').addEventListener('input', (e) => { S.mode.sens = clampN(e.target.va
 
 function renderFx() {
   renderAuraFx();
+  renderMusicFx();
   renderFxLists();
   $$('#fxGroups .fx').forEach((b) => b.classList.toggle('on', !fx && +b.dataset.id === S.mode.id));
   const zeroTile = $('#fxGroups .fx[data-id="0"] .fxprev');
@@ -1226,7 +1294,7 @@ function renderFx() {
   $('#fxNowDesc').hidden = !fx;
   $('#fxCtlCard').hidden = !!fx;
   if (fx) {
-    $('#fxNowGroup').textContent = 'Aura efekti çalışıyor';
+    $('#fxNowGroup').textContent = fx.music ? 'Müziğe göre efekt çalışıyor' : 'Aura efekti çalışıyor';
     $('#fxNowName').textContent = fx.name;
     renderFxNow();
     return;

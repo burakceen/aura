@@ -394,6 +394,12 @@ select, input[type="text"], input[type="time"] {
 .fx .park, .pcard .park { position: absolute; top: 7px; right: 7px; }
 .pcard .park { top: 13px; right: 13px; }
 .fx-now-text { flex: 1; min-width: 0; }
+.mic-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.mic-row .ico { flex: none; opacity: 0.8; }
+.mic-meter { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.mic-meter i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #00d9ff, #7a5cff, #ff2bd6); transition: width 0.08s linear; }
+.mic-meter i.beat { filter: brightness(1.6); }
+.mic-row small { flex: none; min-width: 112px; text-align: right; font-size: 12px; opacity: 0.85; font-variant-numeric: tabular-nums; }
 .fx-now-text #fxNowDesc { font-size: 12px; margin-top: 2px; }
 /* kutucuk önizlemeleri: paletin üstünde efektin konusu */
 .fxprev[class*=" q-"] { background-size: 200% 100%; }
