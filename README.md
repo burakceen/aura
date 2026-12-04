@@ -31,19 +31,11 @@ Komutlar üreticinin Android uygulamasından (LAMP&FRGN 1.3.3, `com.szraise.carl
 
 iPhone'da Safari ve Chrome web sayfalarının Bluetooth kullanmasına izin vermez. Bu yüzden uygulama ücretsiz **Bluefy – Web BLE Browser** içinde açılır. Android'de Chrome ile doğrudan çalışır.
 
-### 1. Uygulamayı internete koy (bir kez)
+### 1. Adres
 
-Bluetooth için sayfanın `https://` adresinden açılması gerekir. İki ücretsiz yol:
+Uygulama GitHub Pages'te yayında: **<https://burakceen.github.io/aura/>**. Adres değişmez ve bilgisayarın açık olmasına gerek yoktur. Bluetooth için sayfanın `https://` adresinden açılması gerekir; bu adres zaten öyle.
 
-**A) Netlify Drop (en hızlısı, yaklaşık 2 dakika)**
-1. Bilgisayarda <https://app.netlify.com/drop> adresini aç.
-2. `ambiyans` klasörünü sayfaya sürükle.
-3. Verilen `https://….netlify.app` adresini not et. Kalıcı olması için ücretsiz hesap açıp siteyi sahiplen ("claim").
-
-**B) GitHub Pages**
-1. GitHub'da yeni bir depo oluştur (ör. `aura-ambiyans`).
-2. "Add file → Upload files" ile `ambiyans` klasörünün **içindekileri** yükle.
-3. Settings → Pages → Branch: `main` / `root` → Save. Adres: `https://KULLANICIADIN.github.io/aura-ambiyans/`
+Kendi kopyanı yayınlamak istersen: GitHub'da yeni bir depo aç, "Add file → Upload files" ile bu klasörün **içindekileri** yükle, sonra Settings → Pages → Branch: `main` / `root` → Save. Adres `https://KULLANICIADIN.github.io/DEPOADI/` olur.
 
 ### 2. Telefonda aç ve eşleştir
 
