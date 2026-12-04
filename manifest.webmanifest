@@ -1,0 +1,17 @@
+{
+  "name": "Aura Ambiyans",
+  "short_name": "Aura",
+  "description": "Araç içi ambiyans LED kiti için Bluetooth kontrol uygulaması",
+  "lang": "tr",
+  "start_url": "./?auto=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06070b",
+  "theme_color": "#06070b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

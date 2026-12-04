@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aura">
+<meta name="description" content="Pocket Link araç içi ambiyans LED kiti için Bluetooth kontrol uygulaması">
+<title>Aura Ambiyans</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 16v-3.2A1.8 1.8 0 0 1 5.8 11h12.4a1.8 1.8 0 0 1 1.8 1.8V16M4 16h16M4 16v2m16-2v2M7.5 13.6h.01M16.5 13.6h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7.3" r="1.3" fill="currentColor"/><circle cx="15" cy="7.8" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2 2.2.8-2.2.8L19 22l-.8-2.2-2.2-.8 2.2-.8L19 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5l1.4 1.1-1.8 3.1-1.7-.6a7 7 0 0 1-1.7 1l-.3 1.8h-3.6l-.3-1.8a7 7 0 0 1-1.7-1l-1.7.6-1.8-3.1 1.4-1.1a7 7 0 0 1 0-3l-1.4-1.1 1.8-3.1 1.7.6a7 7 0 0 1 1.7-1l.3-1.8h3.6l.3 1.8a7 7 0 0 1 1.7 1l1.7-.6 1.8 3.1-1.4 1.1a7 7 0 0 1 0 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8M7.1 6.6a7.5 7.5 0 1 0 9.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 7.5l10 9-5 4.5v-18l5 4.5-10 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.4L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.4L20 15.5M20 20v-4.5h-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 16.5a8 8 0 1 1 15 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 13.5l3.5-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="13.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20 15.5 8.5M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 2.8l.7 1.9 1.9.7-1.9.7L18 8l-.7-1.9-1.9-.7 1.9-.7L18 2.8zM8.5 2.8l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5.5-1.2zM20.5 12.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5.5-1.2z" fill="currentColor"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div class="brand-text"><strong>Aura</strong><small>Ambiyans Kontrol</small></div>
+    </div>
+    <button id="connBtn" class="conn-pill" data-state="disconnected" type="button">
+      <span class="dot"></span><span class="label">Bağlan</span>
+    </button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="main">
+    <!-- ======================= ANA SAYFA ======================= -->
+    <section class="tab" id="tab-home" data-tab="home">
+      <div class="card viz-card">
+        <canvas id="viz" aria-label="Araç içi ışık önizlemesi"></canvas>
+        <div class="viz-chip" id="vizChip">Renk Kaydırma</div>
+        <div class="viz-tag">Önizleme</div>
+      </div>
+
+      <div class="card power-card">
+        <button id="powerBtn" class="power-btn" type="button" aria-label="Işıkları aç/kapat">
+          <svg><use href="#i-power"/></svg>
+        </button>
+        <div class="power-side">
+          <div class="power-title" id="powerTitle">Işıklar açık</div>
+          <div class="power-sub" id="powerSub">Açıp kapatmak için dokun</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2><svg class="ico"><use href="#i-sun"/></svg>Parlaklık</h2>
+          <span class="value-badge" id="briValue">%80</span>
+        </div>
+        <div class="range-wrap big">
+          <svg class="ico dim"><use href="#i-moon"/></svg>
+          <input type="range" id="briAll" min="1" max="100" step="1" value="80" aria-label="Parlaklık">
+          <svg class="ico"><use href="#i-sun"/></svg>
+        </div>
+        <details class="zones" id="zoneDetails">
+          <summary>Bölgeleri ayrı ayarla</summary>
+          <div class="zone-row"><label>Bölge 1</label><input type="range" id="briZ1" min="0" max="100" step="1" value="80"><span class="mini-val" id="valZ1">%80</span></div>
+          <div class="zone-row"><label>Bölge 2</label><input type="range" id="briZ2" min="0" max="100" step="1" value="80"><span class="mini-val" id="valZ2">%80</span></div>
+          <p class="hint" style="margin:8px 0 0">Üstteki ana kaydırıcı iki bölgeyi yeniden eşitler.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2><svg class="ico"><use href="#i-wand"/></svg>Presetler</h2>
+          <button class="link-btn" id="allPresetsBtn" type="button">Tümü ›</button>
+        </div>
+        <div class="scene-row" id="sceneRow"></div>
+      </div>
+
+      <button class="card auto-card" id="autoCard" type="button">
+        <div class="auto-ico"><svg><use href="#i-clock"/></svg></div>
+        <div class="auto-text">
+          <strong id="autoNow">Otomasyon</strong>
+          <small id="autoNext">—</small>
+        </div>
+        <span class="chev">›</span>
+      </button>
+    </section>
+
+    <!-- ======================= PRESETLER ======================= -->
+    <section class="tab" id="tab-presets" data-tab="presets" hidden>
+      <div class="card live-now" id="liveNow" hidden>
+        <div class="pv" id="liveNowPv"></div>
+        <div class="live-now-text"><small><span class="rec"></span><span id="liveNowSub">Çalışıyor</span></small><strong id="liveNowName">—</strong></div>
+        <button class="icon-btn" id="liveStopBtn" type="button" title="Durdur" aria-label="Canlı preseti durdur"><svg><use href="#i-stop"/></svg></button>
+      </div>
+
+      <div class="card intro-card">
+        <div class="legend"><span class="tag aura">AURA</span><span>Kutunun efektlerinden kurulan yeni efektler: hız, akış yönü ve parlaklık saniye saniye değişir. Aura açıkken sürer.</span></div>
+        <div class="legend"><span class="tag show">ŞOV</span><span>Kutunun şeritte LED LED akan efektlerini Aura kurgular: efekt, renk, hız ve akış yönü adım adım değişir. Aura açıkken sürer.</span></div>
+        <div class="legend"><span class="tag box">KUTUDA</span><span>Kutuya bir kez gider; telefon kapansa da sürer.</span></div>
+        <div class="legend"><span class="tag live">GEÇİŞ</span><span>Tüm şerit aynı renkte, renkler yumuşakça değişir. Aura açıkken çalışır.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Benim presetlerim</h2>
+          <button class="link-btn" id="saveSceneBtn" type="button"><svg class="ico"><use href="#i-plus"/></svg>Şu anki ışığı kaydet</button>
+        </div>
+        <div class="pgrid" id="myPresets"></div>
+      </div>
+
+      <div id="presetGroups"></div>
+    </section>
+
+    <!-- ======================= RENK ======================= -->
+    <section class="tab" id="tab-color" data-tab="color" hidden>
+      <div class="card">
+        <div class="seg seg-wide" id="zoneSeg" role="radiogroup" aria-label="Renk bölgesi">
+          <button data-v="all" type="button">Tümü</button>
+          <button data-v="z1" type="button">Bölge 1</button>
+          <button data-v="z2" type="button">Bölge 2</button>
+        </div>
+        <div class="wheel-wrap">
+          <canvas id="wheel" width="560" height="560" aria-label="Renk çemberi"></canvas>
+          <div class="wheel-thumb" id="wheelThumb"></div>
+          <div class="wheel-center" id="wheelCenter"><span id="hexLabel">#36C5FF</span></div>
+        </div>
+        <div class="swatches" id="swatches"></div>
+        <div class="fav-head">
+          <span>Favoriler</span>
+          <button class="link-btn" id="addFavBtn" type="button"><svg class="ico"><use href="#i-plus"/></svg>Bu rengi ekle</button>
+        </div>
+        <div class="swatches fav" id="favorites"></div>
+      </div>
+      <p class="hint center" id="colorHint">Renk seçince ışıklar “Tek Renk” moduna geçer.</p>
+    </section>
+
+    <!-- ======================= EFEKTLER ======================= -->
+    <section class="tab" id="tab-fx" data-tab="fx" hidden>
+      <div class="card fx-now">
+        <div class="fx-now-prev" id="fxNowPrev"></div>
+        <div class="fx-now-text"><small id="fxNowGroup">Şu anki efekt</small><strong id="fxNowName">—</strong><small id="fxNowDesc" hidden></small></div>
+        <button class="icon-btn" id="fxStopBtn" type="button" title="Durdur" aria-label="Aura efektini durdur" hidden><svg><use href="#i-stop"/></svg></button>
+      </div>
+
+      <div class="card aura-card">
+        <div class="card-head"><h2>Aura Efektleri</h2><span class="tag aura">YENİ</span></div>
+        <p class="group-desc">Kutunun efektlerinden Aura’nın kurduğu yeni efektler: hız, akış yönü ve parlaklık saniye saniye değişir. Aura açıkken çalışır. <b class="park-inline">P</b> işaretliler yanıp söner: araç park halindeyken kullan.</p>
+        <div class="fx-grid" id="auraFxGrid"></div>
+      </div>
+
+      <div class="card" id="fxCtlCard">
+        <div id="paramBox" hidden>
+          <div class="field-title" id="paramTitle">Renk</div>
+          <div class="chips" id="paramChips"></div>
+        </div>
+        <div class="zone-row"><label><svg class="ico"><use href="#i-gauge"/></svg>Hız</label><input type="range" id="fxSpeed" min="1" max="10" step="1" value="5"><span class="mini-val" id="fxSpeedVal">5</span></div>
+        <div class="zone-row" id="sensRow"><label><svg class="ico"><use href="#i-music"/></svg>Müzik</label><input type="range" id="fxSens" min="0" max="7" step="1" value="4"><span class="mini-val" id="fxSensVal">4</span></div>
+        <p class="hint" id="sensHint" style="margin:6px 0 0">Müzik hassasiyeti, müziğe duyarlı efektlerde (Müzik grubu ve Disko) kullanılır.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2><svg class="ico"><use href="#i-swap"/></svg>Akış yönü</h2></div>
+        <div class="seg seg-wide" id="flowSeg" role="radiogroup" aria-label="Akış yönü">
+          <button data-v="fwd" type="button">İleri</button>
+          <button data-v="rev" type="button">Geri</button>
+          <button data-v="mirror" type="button">Ayna</button>
+          <button data-v="mirror2" type="button">Ters ayna</button>
+        </div>
+        <p class="hint" id="flowHint" style="margin:8px 0 0">Bağlanınca kutudaki ayar okunur.</p>
+        <details class="zones">
+          <summary>Şerit şerit ayarla</summary>
+          <div id="flowStrips"></div>
+        </details>
+      </div>
+
+      <div id="fxGroups"></div>
+    </section>
+
+    <!-- ======================= OTOMASYON ======================= -->
+    <section class="tab" id="tab-auto" data-tab="auto" hidden>
+      <div class="card">
+        <label class="switch-row big">
+          <span><strong>Zamanlayıcı</strong><small>Gün içinde parlaklığı, rengi ve efekti kendiliğinden ayarlar</small></span>
+          <input type="checkbox" id="autoEnabled" class="toggle">
+        </label>
+        <div class="timeline" id="timeline" aria-label="24 saatlik plan"></div>
+        <div class="timeline-scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <div class="sun-line" id="sunLine">—</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Kurallar</h2>
+          <button class="link-btn" id="addRuleBtn" type="button"><svg class="ico"><use href="#i-plus"/></svg>Kural ekle</button>
+        </div>
+        <div class="rules" id="rules"></div>
+      </div>
+
+      <div class="card">
+        <label class="switch-row"><span>Bağlanınca hemen uygula<small>Araç çalışıp ışıklar açılınca saate uygun ayar gelir</small></span><input type="checkbox" id="applyOnConnect" class="toggle"></label>
+        <label class="switch-row"><span>Yumuşak geçiş<small>Parlaklık birkaç saniyede yavaşça değişir</small></span><input type="checkbox" id="smoothFade" class="toggle"></label>
+        <div class="row-between loc-row">
+          <span class="row-label"><svg class="ico"><use href="#i-pin"/></svg>Konum</span>
+          <div class="loc-ctrl">
+            <select id="citySelect" aria-label="Şehir"></select>
+            <button class="icon-btn" id="gpsBtn" type="button" title="Konumumu kullan"><svg><use href="#i-pin"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <details class="card fold">
+        <summary><h2>iPhone'da tam otomatik açılış</h2></summary>
+        <ol class="steps">
+          <li>Bu uygulamayı <b>Bluefy</b> içinde bir kez açıp ışıklarla eşleştir.</li>
+          <li>Arabada telefonu tutucuya koyduğunda Bluefy'ı açık bırak: ışıklar her açıldığında uygulama kendiliğinden yeniden bağlanır ve saate uygun ayarı uygular.</li>
+          <li>İstersen <b>Kestirmeler → Otomasyon → CarPlay / Bluetooth bağlandığında</b> adımıyla Bluefy'ı otomatik açtırabilirsin.</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- ======================= AYARLAR ======================= -->
+    <section class="tab" id="tab-settings" data-tab="settings" hidden>
+      <div class="card">
+        <div class="card-head"><h2><svg class="ico"><use href="#i-bt"/></svg>Cihaz</h2><span class="value-badge" id="devState">Bağlı değil</span></div>
+        <div class="dev-name" id="devName">—</div>
+        <div class="btn-row wrap">
+          <button class="btn" id="connectBtn2" type="button">Bağlan</button>
+          <button class="btn ghost" id="refreshBtn" type="button"><svg class="ico"><use href="#i-refresh"/></svg>Durumu oku</button>
+          <button class="btn ghost" id="disconnectBtn" type="button">Bağlantıyı kes</button>
+        </div>
+        <p class="hint" style="margin:10px 0 0">Işık kutun listede <b>Pocket Link</b> adıyla görünür. Görünmüyorsa <b>LAMP&amp;FRGN</b> uygulamasını tamamen kapat: ışıklar aynı anda yalnızca tek uygulamaya bağlanır.</p>
+        <button class="link-btn small" id="showAllBtn" type="button">Hâlâ çıkmıyor mu? Tüm cihazları göster</button>
+      </div>
+
+      <div class="card">
+        <label class="switch-row"><span>Ekranı açık tut<small>Uygulama açıkken telefon kilitlenmez</small></span><input type="checkbox" id="keepAwake" class="toggle"></label>
+        <label class="switch-row"><span>Arayüz rengi ışığa uysun</span><input type="checkbox" id="accentFollow" class="toggle"></label>
+        <label class="switch-row"><span>Demo modu<small>Cihaz olmadan arayüzü dene</small></span><input type="checkbox" id="demoMode" class="toggle"></label>
+      </div>
+
+      <details class="card fold">
+        <summary><h2>Teşhis</h2></summary>
+        <p class="hint">Gönderilen (→) ve gelen (←) paketler. Sorun olursa bu listenin ekran görüntüsü işe yarar.</p>
+        <div class="log" id="log"></div>
+        <div class="raw-row">
+          <input type="text" id="rawCmd" placeholder="ör. 90 7C 00" autocapitalize="characters" autocomplete="off" spellcheck="false">
+          <button class="btn" id="rawSend" type="button">Gönder</button>
+        </div>
+        <p class="hint" style="margin:6px 0 0">Yalnızca durum sorgusu ile parlaklık, renk ve efekt paketleri gönderilebilir. Yazılım güncelleme ve fabrika ayarı gibi komutlar engellidir.</p>
+        <button class="link-btn small" id="copyLog" type="button">Kayıtları kopyala</button>
+      </details>
+
+      <details class="card fold" id="probeCard">
+        <summary><h2>Başka bir kutu için cihaz keşfi</h2></summary>
+        <p class="hint">Aura'nın tanımadığı bir ışık kutusu için: kutunun Bluetooth yapısını listeler. Önce kutunun kendi uygulamasını tamamen kapat, sonra <b>Keşfi başlat</b>'a dokun ve çıkan listenin ekran görüntüsünü gönder.</p>
+        <div class="btn-row">
+          <button class="btn" id="probeStart" type="button">Keşfi başlat</button>
+          <button class="btn ghost" id="probeTry" type="button" disabled>Renk denemesi</button>
+        </div>
+        <button class="link-btn small" id="probeAll" type="button">Kutu listede yoksa: tüm cihazlarla keşfet</button>
+        <div class="probe-now" id="probeNow" hidden>
+          <div><small>Şu an denenen</small><strong id="probeName">—</strong></div>
+          <button class="btn" id="probeHit" type="button">Işıklar kırmızı oldu!</button>
+        </div>
+        <div class="probe-out" id="probeOut" hidden></div>
+      </details>
+
+      <p class="about">Aura Ambiyans · LAMP&amp;FRGN ile çalışan “Pocket Link” araç ambiyans kutuları için.<br>Komutlar üreticinin uygulamasıyla birebir aynıdır.</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-tab="home" class="active" type="button"><svg><use href="#i-car"/></svg><span>Ana</span></button>
+    <button data-tab="presets" type="button"><svg><use href="#i-wand"/></svg><span>Preset</span></button>
+    <button data-tab="color" type="button"><svg><use href="#i-palette"/></svg><span>Renk</span></button>
+    <button data-tab="fx" type="button"><svg><use href="#i-sparkle"/></svg><span>Efekt</span></button>
+    <button data-tab="auto" type="button"><svg><use href="#i-clock"/></svg><span>Otomasyon</span></button>
+    <button data-tab="settings" type="button"><svg><use href="#i-gear"/></svg><span>Ayarlar</span></button>
+  </nav>
+
+  <!-- Bağlantı yardımı -->
+  <div class="sheet" id="helpSheet" hidden>
+    <div class="sheet-panel">
+      <button class="sheet-x" data-close type="button" aria-label="Kapat"><svg><use href="#i-x"/></svg></button>
+      <h3>Bluetooth bu tarayıcıda yok</h3>
+      <p>iPhone'da Safari ve Chrome, web sayfalarının Bluetooth kullanmasına izin vermez. Bu uygulamayı ücretsiz <b>Bluefy – Web BLE Browser</b> uygulamasında açman gerekiyor.</p>
+      <ol class="steps">
+        <li>App Store'dan <b>Bluefy</b>'ı indir.</li>
+        <li>Bluefy'ı aç, adres çubuğuna bu sayfanın adresini yaz.</li>
+        <li><b>Bağlan</b>'a dokun, listeden <b>Pocket Link</b>'i seç.</li>
+        <li><b>LAMP&amp;FRGN</b> uygulamasını kapat: ışıklar aynı anda yalnızca tek uygulamaya bağlanır.</li>
+      </ol>
+      <p class="hint">Android'de Chrome ile doğrudan çalışır.</p>
+      <div class="btn-row"><button class="btn ghost" id="copyUrlBtn" type="button">Adresi kopyala</button><button class="btn" id="tryDemoBtn" type="button">Demo modunu dene</button></div>
+    </div>
+  </div>
+
+  <!-- Kural düzenleyici -->
+  <div class="sheet" id="ruleSheet" hidden>
+    <div class="sheet-panel">
+      <button class="sheet-x" data-close type="button" aria-label="Kapat"><svg><use href="#i-x"/></svg></button>
+      <h3 id="ruleSheetTitle">Kural</h3>
+      <label class="field"><span>Ad</span><input type="text" id="rName" maxlength="24"></label>
+      <div class="field"><span>Ne zaman?</span>
+        <div class="seg seg-wide" id="rTrigSeg"><button data-v="time" type="button">Saat</button><button data-v="sunrise" type="button">Gün doğumu</button><button data-v="sunset" type="button">Gün batımı</button></div>
+      </div>
+      <label class="field" id="rTimeField"><span>Saat</span><input type="time" id="rTime" value="07:00"></label>
+      <div class="field" id="rOffsetField"><span>Kaydırma</span>
+        <div class="zone-row"><input type="range" id="rOffset" min="-120" max="120" step="10" value="0"><span class="mini-val wide" id="rOffsetVal">0 dk</span></div>
+      </div>
+      <div class="field"><span>Parlaklık</span>
+        <div class="zone-row"><input type="range" id="rBri" min="5" max="100" step="5" value="100"><span class="mini-val" id="rBriVal">%100</span></div>
+      </div>
+      <div class="field"><span>Işıklar</span>
+        <div class="seg seg-wide" id="rPowerSeg"><button data-v="" type="button">Değiştirme</button><button data-v="on" type="button">Aç</button><button data-v="off" type="button">Kapat</button></div>
+      </div>
+      <label class="field"><span>Preset (isteğe bağlı)</span><select id="rPreset"></select></label>
+      <div class="field"><span>Renk (isteğe bağlı)</span><div class="swatches small" id="rColors"></div></div>
+      <label class="field"><span>Efekt (isteğe bağlı)</span><select id="rEffect"></select></label>
+      <div class="btn-row"><button class="btn danger ghost" id="rDelete" type="button">Sil</button><button class="btn" id="rSave" type="button">Kaydet</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
